@@ -1,8 +1,8 @@
 import type { SemanticArtifactManifest } from "@cinatra-ai/sdk-extensions";
 
-// The host's bridge registers @cinatra-ai/wordpress-artifacts:post-pointer
+// The host's bridge registers @cinatra-ai/wordpress-artifacts:post
 // from this pack's claim in package.json. The host has no separate registrar.
-// An agent's step saves the pointer. The connector writes no pointers.
+// An agent's step saves the row. The connector writes none.
 export const wordpressArtifactsManifest: SemanticArtifactManifest = {
   accepts: {
     connectorRef: {

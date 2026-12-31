@@ -8,10 +8,10 @@ const pkg = JSON.parse(read("package.json"));
 const { artifact } = pkg.cinatra;
 const [claim] = artifact.objectTypes;
 
-test("claims only the WordPress post pointer in this package's namespace", () => {
+test("claims only the WordPress post in this package's namespace", () => {
   assert.equal(artifact.objectTypes.length, 1);
-  assert.equal(claim.type, "@cinatra-ai/wordpress-artifacts:post-pointer");
-  assert.equal(claim.type, `${pkg.name}:post-pointer`);
+  assert.equal(claim.type, "@cinatra-ai/wordpress-artifacts:post");
+  assert.equal(claim.type, `${pkg.name}:post`);
   assert.equal(claim.claim, "dedicated");
 });
 
@@ -21,7 +21,7 @@ test("omits the retired type id from the manifest, source and README", () => {
   }
 });
 
-test("keeps the post pointer dispositions", () => {
+test("keeps the WordPress post dispositions", () => {
   assert.deepEqual(claim.dispositions, {
     projection: "artifact-safe",
     pinnable: false,
@@ -31,7 +31,7 @@ test("keeps the post pointer dispositions", () => {
   });
 });
 
-test("keeps the post pointer row schema", () => {
+test("keeps the WordPress post row schema", () => {
   const string = { type: "string" };
   const nonempty = { type: "string", minLength: 1 };
   assert.deepEqual(claim.schema, {
